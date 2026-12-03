@@ -77,7 +77,7 @@
 ---
 
 ## Ready-to-Use Automation Integrations (MIT Licensed)
-- **11 Multi-Branch n8n Workflows** (12–13 nodes, `httpHeaderAuth`, Switch routing): https://github.com/wonderpick/apify-b2b-ecom-automation-kit/tree/main/n8n-workflows
-- **5 Clay.com HTTP Recipes**: https://github.com/wonderpick/apify-b2b-ecom-automation-kit/tree/main/clay-templates
-- **5 Make.com 1-Click Blueprints**: https://github.com/wonderpick/apify-b2b-ecom-automation-kit/tree/main/make-blueprints
-- **26 1-Click Apify Public Store Tasks**: Available under `/examples/*` on https://apify.com/maitreya_buddha
+- **12 Multi-Branch n8n Workflows** (12–13 nodes, `httpHeaderAuth`, Switch routing): https://github.com/wonderpick/apify-b2b-ecom-automation-kit/tree/main/n8n-workflows
+- **6 Clay.com HTTP Recipes**: https://github.com/wonderpick/apify-b2b-ecom-automation-kit/tree/main/clay-templates
+- **6 Make.com 1-Click Blueprints**: https://github.com/wonderpick/apify-b2b-ecom-automation-kit/tree/main/make-blueprints
+- **29 1-Click Apify Public Store Tasks**: Available under `/examples/*` on https://apify.com/maitreya_buddha

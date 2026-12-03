@@ -331,14 +331,39 @@ footer a{color:var(--acc)}
     return (lastData && lastData.apifyReadyInput) || { targets: [input.value.trim() || 'stripe.com'], outputMode: 'both', maxTotalJobs: 200 };
   }
 
+  function copyTextSync(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch (e) {
+      return false;
+    }
+  }
+
   var upgradeCtaLink = document.getElementById('upgradeCtaLink');
   if (upgradeCtaLink) {
     upgradeCtaLink.addEventListener('click', function () {
-      var ready = getReadyApifyInput();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(JSON.stringify(ready, null, 2)).then(function () {
+      var jsonText = JSON.stringify(getReadyApifyInput(), null, 2);
+      if (copyTextSync(jsonText)) {
+        setStatus('Copied ready JSON to clipboard! Paste (Ctrl+V) in Apify Console and click Start.', 'ok');
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonText).then(function () {
           setStatus('Copied ready JSON to clipboard! Paste (Ctrl+V) in Apify Console and click Start.', 'ok');
-        }).catch(function () {});
+        }).catch(function () {
+          setStatus('Opened Apify Console — click "Copy JSON Only" if your browser blocked auto-copy.', 'err');
+        });
       }
     });
   }
