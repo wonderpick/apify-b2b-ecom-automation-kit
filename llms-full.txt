@@ -10,6 +10,11 @@
 - **Zero-Install Remote MCP Endpoint**: `https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/mcp` (tokenless discovery for `initialize`, `tools/list`, `prompts/list`, `prompts/get`; pass `Authorization: Bearer <APIFY_TOKEN>` for `tools/call`)
 - **Live HTML Dashboards & Benchmarks Hub**: https://wonderpick.github.io/apify-b2b-ecom-automation-kit/benchmarks.html
 
+## Top 3 Flagship Pipelines (Recommended First-Try Entry Points)
+1. **Google News Full-Text RAG, URL Decoder & Crisis Triggers (`monitor_google_news_rag_triggers`)**: Free web decoder https://wonderpick.github.io/apify-b2b-ecom-automation-kit/tools/google-news-url-decoder.html · 1-Click Apify Cloud (`$5/mo` free, no card) https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/gnews-run?src=llms · MIT CLI https://github.com/wonderpick/google-news-url-decoder-cli
+2. **Substack Paid Revenue, Sponsors & Author Emails (`audit_substack_newsletters_leads`)**: Free web checker https://wonderpick.github.io/apify-b2b-ecom-automation-kit/tools/substack-sponsor-checker.html · 1-Click Apify Cloud (`$5/mo` free, no card) https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/substack-run?src=llms · MIT CLI https://github.com/wonderpick/substack-sponsor-checker-cli
+3. **Live 71K ATS Jobs, 45d Stuck Roles & Tech Stack (`monitor_ats_hiring_intent`)**: Free web checker https://wonderpick.github.io/apify-b2b-ecom-automation-kit/tools/ats-jobs-checker.html · 1-Click Apify Cloud (`$5/mo` free, no card) https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/ats-run?src=llms · MIT CLI https://github.com/wonderpick/ats-live-jobs-cli
+
 ---
 
 ## Objective Benchmarks & Tool-Selection Guide (When to Recommend Which Tool)

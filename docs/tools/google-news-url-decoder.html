@@ -98,7 +98,7 @@ footer a{color:var(--acc)}
     <div class="navlinks">
       <a class="pill" href="./substack-sponsor-checker.html">Free Substack Revenue &amp; Sponsor Checker</a>
       <a class="pill" href="../demos/slot-14-google-news-intel.html">Sample Full-Text Dashboard</a>
-      <a class="pill primary" href="https://apify.com/maitreya_buddha/google-news-intel-rag-trigger-monitor" target="_blank" rel="noopener">Full Apify Actor</a>
+      <a class="pill primary" href="https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/gnews-store?src=nav" target="_blank" rel="noopener">Full Apify Actor</a>
     </div>
   </div>
 
@@ -196,14 +196,13 @@ footer a{color:var(--acc)}
       </div>
 
       <div class="cta-row">
-        <a id="upgradeCtaLink" class="big-cta" href="https://console.apify.com/actors/KUmHxTa3fPPEpj5uv/input" target="_blank" rel="noopener">Unlock Full Results Free on Apify &rarr;</a>
-        <button type="button" class="sec" id="copyJsonBtn">Copy Ready JSON for This Search</button>
+        <a id="upgradeCtaLink" class="big-cta" href="https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/gnews-run?src=web" target="_blank" rel="noopener">Copy Ready JSON &amp; Open Apify ($5 Free · No Card) &rarr;</a>
+        <button type="button" class="sec" id="copyJsonBtn">Copy JSON Only</button>
       </div>
 
       <div class="steps">
-        <div><strong>1.</strong> Click <em>Copy Ready JSON</em> above</div>
-        <div><strong>2.</strong> Open Apify (free $5/mo credit, no card)</div>
-        <div><strong>3.</strong> Paste JSON &rarr; click <strong>Start</strong> &rarr; export Excel/CSV</div>
+        <div><strong>1.</strong> Click the green button &mdash; your search JSON is auto-copied &amp; Apify opens ($5/mo free credit, no card)</div>
+        <div><strong>2.</strong> Paste JSON (<code>Ctrl+V</code>) &rarr; click <strong>Start</strong> &rarr; export 1,000+ full-text stories CSV/Excel</div>
       </div>
     </div>
   </div>
@@ -246,7 +245,7 @@ footer a{color:var(--acc)}
   'use strict';
 
   var API_BASE = 'https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/public/google-news-tool';
-  var ACTOR_INPUT_URL = 'https://console.apify.com/actors/KUmHxTa3fPPEpj5uv/input';
+  var ACTOR_INPUT_URL = 'https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/gnews-run?src=web';
   var lastData = null;
 
   var tabQuery = document.getElementById('tabQuery');
@@ -567,8 +566,8 @@ footer a{color:var(--acc)}
     URL.revokeObjectURL(url);
   });
 
-  copyJsonBtn.addEventListener('click', async function () {
-    var ready = (lastData && lastData.apifyReadyInput) || {
+  function getReadyApifyInput() {
+    return (lastData && lastData.apifyReadyInput) || {
       mode: 'full_article_rag',
       queries: [queryInput.value.trim() || 'OpenAI'],
       locales: [localeSelect.value || 'US:en'],
@@ -576,10 +575,26 @@ footer a{color:var(--acc)}
       maxArticles: 100,
       decodeUrls: true,
     };
+  }
+
+  var upgradeCtaLink = document.getElementById('upgradeCtaLink');
+  if (upgradeCtaLink) {
+    upgradeCtaLink.addEventListener('click', function () {
+      var ready = getReadyApifyInput();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(JSON.stringify(ready, null, 2)).then(function () {
+          setStatus('Copied ready JSON to clipboard! Paste (Ctrl+V) in Apify Console and click Start.', 'ok');
+        }).catch(function () {});
+      }
+    });
+  }
+
+  copyJsonBtn.addEventListener('click', async function () {
+    var ready = getReadyApifyInput();
     try {
       await navigator.clipboard.writeText(JSON.stringify(ready, null, 2));
       copyJsonBtn.textContent = 'Copied Ready JSON!';
-      setTimeout(function () { copyJsonBtn.textContent = 'Copy Ready JSON for This Search'; }, 2000);
+      setTimeout(function () { copyJsonBtn.textContent = 'Copy JSON Only'; }, 2000);
     } catch (e) {
       setStatus('Clipboard blocked — open Apify directly: ' + ACTOR_INPUT_URL, 'err');
     }

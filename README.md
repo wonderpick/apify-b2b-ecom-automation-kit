@@ -18,7 +18,15 @@
 
 ---
 
-### 8 Free Instant Web Tools & Live 2026 Directories (Zero Login · Instant CSV)
+### Top 3 Flagship Pipelines (Start Here — Free Web Try + 1-Click `$5` Free Apify Cloud)
+
+| Flagship Pipeline | Free Zero-Login Browser Tool | 1-Click Cloud Run (`$5/mo` Free · No Card) | 1-Line MIT CLI (`npx`) |
+| :--- | :--- | :--- | :--- |
+| **1. Google News Full-Text RAG & URL Decoder** (`$0.80–$1.50/1K` · 5-in-1 decoder + 512-token RAG + 10 crisis triggers) | **[Decode Live News Free](https://wonderpick.github.io/apify-b2b-ecom-automation-kit/tools/google-news-url-decoder.html)** | **[Run 100–5,000 Stories on Apify →](https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/gnews-run?src=readme)** ([Store](https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/gnews-store?src=readme)) | `npx -y github:wonderpick/google-news-url-decoder-cli` |
+| **2. Substack Paid Revenue, Sponsors & Emails** (`$4/1K` newsletters · 35 categories + Stripe ARR + MX emails + RAG) | **[Inspect Any Substack Free](https://wonderpick.github.io/apify-b2b-ecom-automation-kit/tools/substack-sponsor-checker.html)** | **[Run 100–1,250 Newsletters on Apify →](https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/substack-run?src=readme)** ([Store](https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/substack-store?src=readme)) | `npx -y github:wonderpick/substack-sponsor-checker-cli` |
+| **3. Live 71K ATS Jobs & Hiring Intent** (`$0.99/1K` · 13 ATS engines + 0% ghost jobs + 45d stuck roles + tech stack) | **[Check Live ATS Board Free](https://wonderpick.github.io/apify-b2b-ecom-automation-kit/tools/ats-jobs-checker.html)** | **[Search 71K Live Boards on Apify →](https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/ats-run?src=readme)** ([Store](https://apify-factory-rapidapi-gateway.apify-factory-rapidapi-gateway.workers.dev/go/ats-store?src=readme)) | `npx -y github:wonderpick/ats-live-jobs-cli` |
+
+### All 8 Free Instant Web Tools & Live 2026 Directories (Zero Login · Instant CSV)
 Try our production extraction engines directly in your browser with no account or API key:
 - **[Free Google News URL Decoder & Live Story Extractor](https://wonderpick.github.io/apify-b2b-ecom-automation-kit/tools/google-news-url-decoder.html)** — Decode `news.google.com/articles/CBMi...` links or pull live headlines in 2 seconds (Excel-safe CSV + Bing News fallback).
 - **[Free Substack Paid Revenue & Active Sponsor Checker](https://wonderpick.github.io/apify-b2b-ecom-automation-kit/tools/substack-sponsor-checker.html)** — Inspect any Substack's Stripe pricing, paid ARR floor, active sponsors, media kit, and cadence live.
